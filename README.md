@@ -1,7 +1,7 @@
 # CapyGO · Capy 安卓客户端
 
 [![Release](https://img.shields.io/badge/release-v1.2.0-blue.svg)](https://github.com/bjtintin1986/CapyGO/releases)
-[![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE-GPLv3)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE-GPLv3)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE-APACHE)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE-MIT)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9.24-7F52FF.svg)](https://kotlinlang.org)
@@ -122,9 +122,9 @@ app/src/main/java/com/capy/android/
 
 ## 七、许可证
 
-本项目采用 **GPLv3 / Apache 2.0 / MIT** 三重许可，你可任选其一遵守：
+本项目采用 **GPL-3.0-or-later / Apache 2.0 / MIT** 三重许可，你可任选其一遵守：
 
-- [GNU General Public License v3.0](LICENSE-GPLv3)
+- [GNU General Public License v3.0 or later (GPL-3.0-or-later)](LICENSE-GPLv3)
 - [Apache License 2.0](LICENSE-APACHE)
 - [MIT License](LICENSE-MIT)
 
