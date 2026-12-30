@@ -1,6 +1,6 @@
 # CapyGO · Capy 安卓客户端
 
-[![Release](https://img.shields.io/badge/release-v1.2.0-blue.svg)](https://github.com/bjtintin1986/CapyGO/releases)
+[![Release](https://img.shields.io/badge/release-v1.2.1-blue.svg)](https://github.com/bjtintin1986/CapyGO/releases)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE-GPLv3)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE-APACHE)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE-MIT)
@@ -12,7 +12,7 @@
 > 支持**邮箱验证码登录**、**自动激活组织并签发 API Key**、**项目/会话列表**、**会话实时收发与打断**、**新建会话（可选模型）**。
 
 ```
-[CapyGO]  com.capy.android · v1.2.0
+[CapyGO]  com.capy.android · v1.2.1
 [Auth]    Clerk email_code → org touch → Capy API Key
 [API]     https://api.capy.ai/api/v1
 ```
@@ -47,7 +47,7 @@ CapyGO 是 **Capy 平台的安卓客户端**。它直接调用 Capy 官方公开
 | --- | --- |
 | 应用名 | CapyGO |
 | 包名 | `com.capy.android` |
-| 版本 | v1.2.0 |
+| 版本 | v1.2.1 |
 | 平台 | Android 8.0+（minSdk 26，targetSdk 34） |
 | 语言/框架 | Kotlin 1.9.24 · Jetpack Compose（Material 3）· OkHttp 4 |
 | 登录方式 | 邮箱验证码（Clerk）+ 手动 API Key 兜底 |

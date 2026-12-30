@@ -3,8 +3,10 @@ package com.capy.android
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +19,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -65,6 +69,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -81,6 +87,7 @@ import java.time.format.DateTimeFormatter
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContent { CapyApp() }
     }
 }
@@ -190,21 +197,14 @@ private fun StatusBadge(status: String) {
 
 @Composable
 private fun CapyLogo(size: Int = 72) {
-    Surface(
-        modifier = Modifier.size(size.dp),
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.primary,
-        shadowElevation = 4.dp
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Text(
-                "C",
-                color = MaterialTheme.colorScheme.onPrimary,
-                fontWeight = FontWeight.Bold,
-                fontSize = (size * 0.52).sp
-            )
-        }
-    }
+    Image(
+        painter = painterResource(R.drawable.ic_capy_logo),
+        contentDescription = "Capy",
+        contentScale = ContentScale.Crop,
+        modifier = Modifier
+            .size(size.dp)
+            .clip(RoundedCornerShape((size * 0.24).dp))
+    )
 }
 
 @Composable
@@ -241,6 +241,7 @@ internal fun LoginScreen(s: UiState, vm: UiActions) {
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .imePadding()
+                .systemBarsPadding()
                 .padding(horizontal = 24.dp, vertical = 32.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
@@ -404,15 +405,14 @@ internal fun HomeScreen(s: UiState, vm: UiActions, autoRefresh: Boolean = true) 
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Surface(
-                            modifier = Modifier.size(30.dp),
-                            shape = CircleShape,
-                            color = MaterialTheme.colorScheme.primary
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Text("C", color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
-                            }
-                        }
+                        Image(
+                            painter = painterResource(R.drawable.ic_capy_logo),
+                            contentDescription = "Capy",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .size(30.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                        )
                         Spacer(Modifier.width(10.dp))
                         Column {
                             Text("Capy 会话", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
@@ -778,6 +778,7 @@ internal fun ThreadScreen(s: UiState, vm: UiActions, autoRefresh: Boolean = true
         }
 
         Surface(
+            modifier = Modifier.navigationBarsPadding(),
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 3.dp,
             shadowElevation = 6.dp,
