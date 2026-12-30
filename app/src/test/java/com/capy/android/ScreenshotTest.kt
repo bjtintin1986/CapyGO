@@ -1,5 +1,9 @@
 package com.capy.android
 
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import org.junit.Rule
@@ -31,7 +35,11 @@ class ScreenshotTest {
     fun loginScreen() {
         val state = UiState(email = "18401888876@163.com", codeSent = true)
         paparazzi.snapshot {
-            CapyTheme { LoginScreen(state, noop) }
+            CapyTheme {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    LoginScreen(state, noop)
+                }
+            }
         }
     }
 
@@ -102,7 +110,11 @@ class ScreenshotTest {
             )
         )
         paparazzi.snapshot {
-            CapyTheme { ThreadScreen(state, noop, autoRefresh = false) }
+            CapyTheme {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    ThreadScreen(state, noop, autoRefresh = false)
+                }
+            }
         }
     }
 }
