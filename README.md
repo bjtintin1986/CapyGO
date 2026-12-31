@@ -122,7 +122,7 @@ app/src/main/java/com/capy/android/
 
 ## 七、许可证
 
-本项目采用 **GPL-3.0-or-later / Apache 2.0 / MIT** 三重许可，你可任选其一遵守：
+本项目采用 **GPL-3.0-or-later / Apache-2.0 / MIT** 三重许可，三项许可同时适用、必须同时遵守（不是任选其一）：
 
 - [GNU General Public License v3.0 or later (GPL-3.0-or-later)](LICENSE-GPLv3)
 - [Apache License 2.0](LICENSE-APACHE)
