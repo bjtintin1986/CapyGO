@@ -8,6 +8,8 @@
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material3-4285F4.svg)](https://developer.android.com/jetpack/compose)
 [![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-lightgrey.svg)](#)
 
+简体中文 | [English](README.en.md)
+
 > Capy 的安卓客户端：原生 Kotlin + Jetpack Compose，把 Capy 的项目、会话与消息收发装进口袋。
 > 支持**邮箱验证码登录**、**自动激活组织并签发 API Key**、**项目/会话列表**、**会话实时收发与打断**、**新建会话（可选模型）**。
 
