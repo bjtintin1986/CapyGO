@@ -38,6 +38,8 @@ data class MessageItem(
 
 data class ModelItem(val id: String, val name: String)
 
+data class MessagePage(val items: List<MessageItem>, val cursor: String?)
+
 object Api {
     private val JSON = "application/json; charset=utf-8".toMediaType()
     private val client = OkHttpClient.Builder()
@@ -316,8 +318,11 @@ object Api {
         parseThread(JSONObject(body))
     }
 
-    suspend fun getMessages(apiKey: String, threadId: String): List<MessageItem> = withContext(Dispatchers.IO) {
-        val arr = arrFrom(callApi(apiKey, "/threads/$threadId/messages?limit=200"), "items", "messages")
+    suspend fun getMessagePage(apiKey: String, threadId: String, after: String?): MessagePage = withContext(Dispatchers.IO) {
+        val afterPart = if (after.isNullOrEmpty()) "" else "&after=" + java.net.URLEncoder.encode(after, "UTF-8")
+        val body = callApi(apiKey, "/threads/$threadId/messages?limit=120$afterPart")
+        val root = JSONObject(body)
+        val arr = root.optJSONArray("items") ?: root.optJSONArray("messages") ?: JSONArray()
         val list = ArrayList<MessageItem>()
         for (i in 0 until arr.length()) {
             val o = arr.optJSONObject(i) ?: continue
@@ -334,7 +339,8 @@ object Api {
                 )
             )
         }
-        list
+        val cursor = root.optString("cursor").ifEmpty { null }
+        MessagePage(list, cursor)
     }
 
     suspend fun getModels(apiKey: String): List<ModelItem> = withContext(Dispatchers.IO) {

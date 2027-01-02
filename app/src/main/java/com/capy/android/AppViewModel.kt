@@ -55,6 +55,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app), UiActions {
 
     private var refreshingThreads = false
     private var refreshingThread = false
+    private var messageInitialized = false
+    private var messageBoundary: String? = null
 
     init {
         if (prefs.apiKey != null) {
@@ -221,6 +223,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app), UiActions {
     // ---------- Thread ----------
 
     override fun openThread(id: String) {
+        messageInitialized = false
+        messageBoundary = null
         _state.update {
             it.copy(
                 openThreadId = id,
@@ -235,6 +239,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app), UiActions {
     }
 
     override fun closeThread() {
+        messageInitialized = false
+        messageBoundary = null
         _state.update {
             it.copy(
                 openThreadId = null,
@@ -259,12 +265,32 @@ class AppViewModel(app: Application) : AndroidViewModel(app), UiActions {
                 } catch (_: Exception) {
                     _state.value.thread
                 }
-                val messages = Api.getMessages(key, id)
+                var after = if (messageInitialized) messageBoundary else null
+                var boundary: String? = null
+                val newMessages = ArrayList<MessageItem>()
+                var guard = 0
+                while (guard < 200) {
+                    guard++
+                    val page = Api.getMessagePage(key, id, after)
+                    newMessages.addAll(page.items)
+                    if (page.cursor.isNullOrEmpty() || page.cursor == after) {
+                        boundary = after
+                        break
+                    }
+                    after = page.cursor
+                    boundary = after
+                }
+                messageBoundary = boundary
+                messageInitialized = true
                 if (_state.value.openThreadId == id) {
+                    val merged = LinkedHashMap<String, MessageItem>()
+                    for (m in _state.value.messages) merged[m.id] = m
+                    for (m in newMessages) merged[m.id] = m
+                    val list = merged.values.toList().takeLast(400)
                     _state.update {
                         it.copy(
                             thread = thread,
-                            messages = messages,
+                            messages = list,
                             threadLoading = false,
                             threadError = null
                         )
